@@ -54,9 +54,9 @@ class Actor(nn.Module):
         return a
         
     def update(self,batch,critic):
-        S, A, S2, R, D = batch             # all are (B, ...)
-        Pi = self.tanh(self.actor_network(S))      # (B,2), deterministic (no noise)
-        Q  = critic.estimate_q_value(S, Pi)   # (B,1)
+        S, A, S2, R, D = batch             
+        Pi = self.tanh(self.actor_network(S))     
+        Q  = critic.estimate_q_value(S, Pi)   
         loss = -Q.mean()
         self.actor_optimizer.zero_grad(set_to_none=True)
         loss.backward()
@@ -88,12 +88,12 @@ class Critic(nn.Module):
 
     def estimate_q_value(self, state, action):
         S = self._to_batch(state); A = self._to_batch(action)
-        return self.critic_network(torch.cat([S, A], dim=-1))  # (B,1)
+        return self.critic_network(torch.cat([S, A], dim=-1))  
 
     def estimate_q_value_target(self, state, action):
         S = self._to_batch(state); A = self._to_batch(action)
 
-        return self.critic_target_network(torch.cat([S, A], dim=-1))  # (B,1)
+        return self.critic_target_network(torch.cat([S, A], dim=-1))  
 
     
 
@@ -186,12 +186,12 @@ ddpg = DDPG_train(batch_size)
 ddpg_warmup = 1000
 total_steps = 0
 
-episode_rewards = []       # store total reward per episode
-avg_rewards_smoothed = []  # store moving average values
-window = 10                # smoothing window size
+episode_rewards = []       
+avg_rewards_smoothed = []  
+window = 10                
 
 try:
-    while total_steps < 10000:  # training loop
+    while total_steps < 10000:  
         terminated = truncated = False
         obs, info = env.reset()
         initial_state = obs
