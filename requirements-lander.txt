@@ -1,0 +1,15 @@
+# ---- Core scientific stack (avoid NumPy 2.x issues with Box2D) ----
+numpy==1.26.4
+# ---- PyTorch (install one of the variants below; comment/uncomment as needed) ----
+# CPU-only build:
+# torch==2.4.1+cpu
+# torchvision==0.19.1+cpu
+# torchaudio==2.4.1+cpu
+# -- If you prefer GPU, install torch/vision/audio from the official index-url (see commands below)
+# ---- RL / Env stack ----
+gymnasium==0.29.1
+box2d==2.3.10
+pygame==2.6.1
+# ---- Viz / utilities ----
+matplotlib==3.9.2
+tqdm==4.66.5
